@@ -173,11 +173,11 @@
   }
 
   function report() {
-    count.textContent = `${tuned} of ${flies.length} in step`;
+    count.textContent = `${tuned} of ${flies.length} synced`;
     const done = tuned === flies.length;
-    button.textContent = done ? 'Let them wander' : 'Bring them in step';
-    text.textContent = done ? 'All in step. Real fireflies do this too, a whole tree at a time.' : INTRO;
-    const message = done ? 'All the fireflies are flashing in step.' : '';
+    button.textContent = done ? 'Start again' : 'Sync them all';
+    text.textContent = done ? 'Real fireflies do this too.' : INTRO;
+    const message = done ? 'All the fireflies are synced.' : '';
     if (live.textContent !== message) live.textContent = message;
   }
 

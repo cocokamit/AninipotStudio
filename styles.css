@@ -15,9 +15,8 @@
 * { box-sizing: border-box; margin: 0; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body { font: 400 1.125rem/1.6 "Hanken Grotesk", system-ui, sans-serif; color: var(--mist); background: var(--dusk); }
-h1, h2, h3 { font-family: Kodchasan, "Hanken Grotesk", sans-serif; font-weight: 600; line-height: 1.12; letter-spacing: -0.025em; text-wrap: balance; }
+h1, h2 { font-family: Kodchasan, "Hanken Grotesk", sans-serif; font-weight: 600; line-height: 1.12; letter-spacing: -0.025em; text-wrap: balance; }
 h2 { font-size: clamp(2rem, 4.6vw, 3.5rem); }
-h3 { font-size: 1.6rem; }
 a { color: inherit; text-underline-offset: 0.2em; }
 button, input, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
@@ -55,28 +54,23 @@ h1 { font-size: clamp(2.6rem, 6vw, 5rem); line-height: 1.02; letter-spacing: -0.
 
 /* What we build */
 .build { padding: var(--space) var(--gutter); background: var(--dusk); }
-.build-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(2rem, 5vw, 5rem); margin-top: 3.5rem; }
-.build-grid article:nth-child(2) { margin-top: 4rem; }
-.build-grid article:nth-child(3) { margin-top: 8rem; }
-.build-grid p { margin-top: 0.7rem; max-width: 24rem; }
-.lights { display: block; width: min(100%, 17rem); margin-bottom: 1.75rem; overflow: visible; }
-.lights * { fill: none; stroke: var(--glow); stroke-width: 3.6; stroke-linecap: round; stroke-dasharray: 0 8.5; }
+.build dl { margin-top: 2.5rem; }
+.build dl div { display: grid; grid-template-columns: 1fr 1fr; align-items: baseline; gap: 0.4rem clamp(2rem, 7vw, 7rem); }
+.build dl div + div { margin-top: 1.5rem; }
+.build dt { font: 600 clamp(2.8rem, 8vw, 6.5rem)/1.05 Kodchasan, sans-serif; letter-spacing: -0.04em; color: var(--glow); }
+.build dd { max-width: 27rem; font-size: 1.25rem; }
 
-/* How a project goes */
+/* How we work, and the name */
 .process, .name { background: var(--mist); color: var(--mangrove); padding-inline: var(--gutter); }
-.process :focus-visible, .contact :focus-visible { outline-color: var(--mangrove); }
-.process { padding-top: var(--space); }
-.process ol { list-style: none; counter-reset: step; padding: 0; margin-top: 3.5rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5rem; }
-.process li { counter-increment: step; }
-.process li::before { content: counter(step); display: grid; place-items: center; width: 3rem; height: 3rem; margin-bottom: 1.25rem; border-radius: 50%; background: var(--glow); font: 600 1.3rem/1 Kodchasan, sans-serif; }
-.process h3 { font-size: 1.35rem; }
-.process li p { margin-top: 0.6rem; }
-
-.name { padding-block: var(--space); display: grid; grid-template-columns: 1fr 1fr; gap: 2rem clamp(2rem, 7vw, 7rem); }
-.name p { max-width: 34rem; font-size: 1.25rem; }
-.name p + p { margin-top: 1.2rem; }
+.process { padding-top: var(--space); display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem clamp(2rem, 7vw, 7rem); }
+.process ol { padding-left: 1.4em; max-width: 34rem; font-size: 1.25rem; }
+.process li { padding-left: 0.4em; }
+.process li + li { margin-top: 0.9rem; }
+.name { padding-block: var(--space); }
+.name p { max-width: 46rem; margin-top: 1.5rem; font-size: clamp(1.3rem, 2.4vw, 1.75rem); line-height: 1.5; }
 
 /* Contact */
+.contact :focus-visible { outline-color: var(--mangrove); }
 .contact { background: var(--glow); color: var(--mangrove); padding: var(--space) var(--gutter); display: grid; grid-template-columns: 1fr 1fr; gap: 3rem clamp(2rem, 7vw, 7rem); }
 .contact-intro > p { margin-top: 1.4rem; max-width: 27rem; }
 .contact-intro .email { font-size: clamp(1.2rem, 2.2vw, 1.6rem); font-weight: 650; overflow-wrap: anywhere; }
@@ -97,23 +91,12 @@ fieldset input:focus-visible + span { outline: 3px solid var(--mangrove); outlin
 
 footer { display: flex; justify-content: space-between; gap: 1rem; padding: 2rem var(--gutter); background: var(--mangrove); font-size: 1rem; }
 
-@media (max-width: 60rem) {
-  .process ol { grid-template-columns: 1fr 1fr; }
-}
 @media (max-width: 48rem) {
   .nav-extra { display: none; }
   .hero { min-height: max(100svh, 58rem); padding-top: 6.5rem; }
   .hero-copy p { font-size: 1.125rem; }
-  .build-grid, .name, .contact { grid-template-columns: 1fr; }
-  .build-grid { gap: 3.5rem; }
-  .build-grid article:nth-child(n) { margin-top: 0; }
-  .lights { width: 13rem; }
-}
-@media (max-width: 34rem) {
-  .process ol { grid-template-columns: 1fr; gap: 2rem; }
-  .process li { display: grid; grid-template-columns: 3rem 1fr; column-gap: 1.1rem; }
-  .process li::before { grid-row: 1 / 3; margin: 0; }
-  .process h3 { align-self: center; }
+  .build dl div, .process, .contact { grid-template-columns: 1fr; }
+  .build dl div + div { margin-top: 2.25rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
