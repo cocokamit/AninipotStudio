@@ -15,7 +15,7 @@
 * { box-sizing: border-box; margin: 0; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body { font: 400 1.125rem/1.6 "Hanken Grotesk", system-ui, sans-serif; color: var(--mist); background: var(--dusk); }
-h1, h2 { font-family: Kodchasan, "Hanken Grotesk", sans-serif; font-weight: 600; line-height: 1.12; letter-spacing: -0.025em; text-wrap: balance; }
+h1, h2, h3 { font-family: Kodchasan, "Hanken Grotesk", sans-serif; font-weight: 600; line-height: 1.12; letter-spacing: -0.025em; text-wrap: balance; }
 h2 { font-size: clamp(2rem, 4.6vw, 3.5rem); }
 a { color: inherit; text-underline-offset: 0.2em; }
 button, input, textarea { font: inherit; color: inherit; }
@@ -52,7 +52,20 @@ h1 { font-size: clamp(2.6rem, 6vw, 5rem); line-height: 1.02; letter-spacing: -0.
 .play button:hover { background: var(--mist); color: var(--mangrove); }
 #play-count { font-variant-numeric: tabular-nums; }
 
-/* What we build */
+/* Work */
+.work, .process, .about { background: var(--mist); color: var(--mangrove); padding-inline: var(--gutter); }
+.work { padding-block: var(--space); }
+.work-intro { margin-top: 0.8rem; font-size: 1.25rem; }
+.work h3 { font-size: clamp(1.7rem, 3vw, 2.4rem); }
+.work .kind { margin: 0.2rem 0 0.8rem; color: var(--lagoon); font-weight: 650; }
+.work article p { max-width: 32rem; }
+.work-lead { display: grid; grid-template-columns: 2fr 3fr; align-items: center; gap: 2.5rem clamp(2rem, 5vw, 5rem); margin-top: 3rem; }
+.phones { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(0.6rem, 2vw, 1.5rem); }
+.phones img { display: block; width: 100%; height: auto; border: 0.3rem solid var(--mangrove); border-radius: clamp(0.8rem, 2vw, 1.6rem); }
+.work-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem clamp(2rem, 5vw, 5rem); margin-top: clamp(4rem, 8vw, 6.5rem); }
+.work-pair img { display: block; width: 100%; height: auto; margin-bottom: 1.4rem; border-radius: 0.6rem; }
+
+/* What I build */
 .build { padding: var(--space) var(--gutter); background: var(--dusk); }
 .build dl { margin-top: 2.5rem; }
 .build dl div { display: grid; grid-template-columns: 1fr 1fr; align-items: baseline; gap: 0.4rem clamp(2rem, 7vw, 7rem); }
@@ -60,14 +73,18 @@ h1 { font-size: clamp(2.6rem, 6vw, 5rem); line-height: 1.02; letter-spacing: -0.
 .build dt { font: 600 clamp(2.8rem, 8vw, 6.5rem)/1.05 Kodchasan, sans-serif; letter-spacing: -0.04em; color: var(--glow); }
 .build dd { max-width: 27rem; font-size: 1.25rem; }
 
-/* How we work, and the name */
-.process, .name { background: var(--mist); color: var(--mangrove); padding-inline: var(--gutter); }
+/* How I work, and about */
 .process { padding-top: var(--space); display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem clamp(2rem, 7vw, 7rem); }
+.process div { max-width: 34rem; font-size: 1.25rem; }
+.process div > p { margin-top: 1.6rem; }
 .process ol { padding-left: 1.4em; max-width: 34rem; font-size: 1.25rem; }
 .process li { padding-left: 0.4em; }
 .process li + li { margin-top: 0.9rem; }
-.name { padding-block: var(--space); }
-.name p { max-width: 46rem; margin-top: 1.5rem; font-size: clamp(1.3rem, 2.4vw, 1.75rem); line-height: 1.5; }
+.about { padding-block: var(--space); display: grid; grid-template-columns: 3fr 2fr; gap: 3rem clamp(2rem, 7vw, 7rem); align-items: end; }
+.about-me { margin-top: 1.5rem; max-width: 44rem; font-size: clamp(1.3rem, 2.2vw, 1.65rem); line-height: 1.5; }
+.about-name { max-width: 30rem; }
+.about-name h3 { font-size: 1.35rem; }
+.about-name p { margin-top: 0.6rem; }
 
 /* Contact */
 .contact :focus-visible { outline-color: var(--mangrove); }
@@ -95,7 +112,7 @@ footer { display: flex; justify-content: space-between; gap: 1rem; padding: 2rem
   .nav-extra { display: none; }
   .hero { min-height: max(100svh, 58rem); padding-top: 6.5rem; }
   .hero-copy p { font-size: 1.125rem; }
-  .build dl div, .process, .contact { grid-template-columns: 1fr; }
+  .build dl div, .process, .about, .work-lead, .work-pair, .contact { grid-template-columns: 1fr; }
   .build dl div + div { margin-top: 2.25rem; }
 }
 @media (prefers-reduced-motion: reduce) {
